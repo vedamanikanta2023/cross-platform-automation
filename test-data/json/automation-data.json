@@ -1,0 +1,5 @@
+{
+  "searchItem": "Laptop",
+  "searchItems": ["Mobile Phone", "Headphones", "Keyboard"],
+  "testData": { "searchItem": "Tablet" }
+}

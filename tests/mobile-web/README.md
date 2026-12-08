@@ -1,0 +1,1 @@
+Mobile browser tests will be added here. Android browser automation uses Chrome; iOS browser automation uses Safari. This is separate from native app capabilities.

@@ -1,0 +1,10 @@
+node_modules/
+.env
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+dist/
+.DS_Store
+Thumbs.db
+*.log

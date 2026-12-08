@@ -1,0 +1,33 @@
+{
+  "name": "cross-platform-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:web": "playwright test tests/web",
+    "test:api": "playwright test tests/api",
+    "test:android": "cross-env MOBILE_PLATFORM=android playwright test tests/mobile-native/android",
+    "test:ios": "cross-env MOBILE_PLATFORM=ios playwright test tests/mobile-native/ios",
+    "test:regression": "playwright test",
+    "test:list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "report:clean": "node -e \"const fs=require('fs'); ['allure-results','allure-report'].forEach(dir=>{if(fs.existsSync(dir)){fs.rmSync(dir,{recursive:true,force:true}); console.log(dir+' cleaned');}})\"",
+    "report:allure": "allure generate allure-results --clean -o allure-report",
+    "report:open": "allure open allure-report",
+    "report:serve": "allure serve allure-results"
+  },
+  "devDependencies": {
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "allure-commandline": "^2.34.1",
+    "allure-playwright": "^3.16.0",
+    "cross-env": "^10.0.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "webdriverio": "^10.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
