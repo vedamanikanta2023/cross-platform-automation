@@ -64,6 +64,8 @@ npm run test:ios
 Set `MOBILE_EXECUTION=lambdatest`, add `LT_USERNAME` and `LT_ACCESS_KEY`, configure the supported device name/version and uploaded app ID. Verify exact capabilities and endpoint details against your LambdaTest account documentation before running.
 
 ## Allure
+Web and Android flow screenshots are attached to their corresponding Allure test results and saved in `screenshots/`.
+
 ```bash
 npx allure generate allure-results --clean -o allure-report
 npx allure open allure-report
@@ -74,4 +76,4 @@ A Java runtime may be required by Allure CLI.
 The same source project runs on Windows and macOS. Keep machine-specific values in `.env`, which is ignored by Git. Local iOS automation requires macOS/Xcode; Windows can run iOS through a supported cloud provider.
 
 ## Starter limitations
-This is a starter scaffold, not a completed production framework. Mobile examples need a running Appium server, a real app and the actual accessibility IDs. LambdaTest capabilities must be validated against your account. Mobile Web, hybrid context switching, physical-device allocation/locking, cross-platform business workflows, and unified mobile attachments are planned follow-on modules. Start mobile runs with one worker to avoid device conflicts.
+This is a starter scaffold, not a completed production framework. Mobile examples need a running Appium server, a real app and the actual accessibility IDs. LambdaTest capabilities must be validated against your account. Mobile Web, hybrid context switching, physical-device allocation/locking, and cross-platform business workflows are planned follow-on modules. Start mobile runs with one worker to avoid device conflicts.

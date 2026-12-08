@@ -7,7 +7,7 @@ import { AmazonCartPage } from "../../src/mobile/pages/AmazonCartPage";
 import { AmazonCheckoutPage } from "../../src/mobile/pages/AmazonCheckoutPage";
 import { ScreenshotUtil } from "../../src/utils/ScreenshotUtil";
 
-test("TC_WEB_004 - Login, Search and Add Product to Cart", async ({ page }) => {
+test("TC_WEB_004 - Login, Search and Add Product to Cart", async ({ page }, testInfo) => {
 
   // Get credentials
   const email = process.env.AMAZON_MAIL;
@@ -22,10 +22,10 @@ test("TC_WEB_004 - Login, Search and Add Product to Cart", async ({ page }) => {
   await loginPage.navigateToLoginPage();
   await loginPage.login(email, password);
   const homePage = new AmazonHomePage(page);
-  await ScreenshotUtil.takeScreenshot(page, "amazon-product-added-to-cart");
+  await ScreenshotUtil.takeScreenshot(page, "amazon-login-completed", testInfo);
   await homePage.searchProduct("laptop");
   await homePage.addFirstProductToCart();
-  await ScreenshotUtil.takeScreenshot(page, "amazon-product-added-to-cart");
+  await ScreenshotUtil.takeScreenshot(page, "amazon-product-added-to-cart", testInfo);
   const productPage = new AmazonProductPage(page);
   await productPage.verifyProductAddedToCart();
   console.log("WEB: Product added to cart successfully.");

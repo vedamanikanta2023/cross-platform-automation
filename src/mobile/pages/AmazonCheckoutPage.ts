@@ -22,7 +22,7 @@ export class AmazonCheckoutPage {
   }
 
   // Take screenshot
-  async takeScreenshot(): Promise<void> {
+  async takeScreenshot(): Promise<string> {
     const screenshotDirectory = path.resolve(process.cwd(), "screenshots");
 
     if (!fs.existsSync(screenshotDirectory)) {
@@ -36,6 +36,7 @@ export class AmazonCheckoutPage {
     );
     await this.driver.saveScreenshot(screenshotPath);
     console.log("Screenshot saved:", screenshotPath);
+    return screenshotPath;
   }
 
   // Click Continue

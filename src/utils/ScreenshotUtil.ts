@@ -1,5 +1,5 @@
 
-import { Page } from "@playwright/test";
+import { Page, TestInfo } from "@playwright/test";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -7,7 +7,8 @@ export class ScreenshotUtil {
 
     static async takeScreenshot(
         page: Page,
-        screenshotName: string
+        screenshotName: string,
+        testInfo: TestInfo
     ): Promise<string> {
 
         const screenshotDirectory = path.resolve(
@@ -29,6 +30,10 @@ export class ScreenshotUtil {
         await page.screenshot({
             path: screenshotPath,
             fullPage: true
+        });
+        await testInfo.attach(screenshotName, {
+            path: screenshotPath,
+            contentType: "image/png"
         });
 
         console.log("Screenshot saved:", screenshotPath);

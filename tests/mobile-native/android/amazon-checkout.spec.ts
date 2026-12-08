@@ -3,7 +3,7 @@ import { MobileDriverFactory } from "../../../src/mobile/drivers/MobileDriverFac
 import { AmazonCartPage } from "../../../src/mobile/pages/AmazonCartPage";
 import { AmazonCheckoutPage } from "../../../src/mobile/pages/AmazonCheckoutPage";
 
-test("TC_ANDROID_001 - Amazon Cart to Checkout", async () => {
+test("TC_ANDROID_001 - Amazon Cart to Checkout", async ({}, testInfo) => {
   let mobileDriver;
 
   try {
@@ -16,7 +16,11 @@ test("TC_ANDROID_001 - Amazon Cart to Checkout", async () => {
     await cartPage.clickProceedToBuy();
     const deliveryDisplayed = await checkoutPage.verifyDeliveringTo();
     expect(deliveryDisplayed).toBe(true);
-    await checkoutPage.takeScreenshot();
+    const screenshotPath = await checkoutPage.takeScreenshot();
+    await testInfo.attach("amazon-delivery-address", {
+      path: screenshotPath,
+      contentType: "image/png",
+    });
     await checkoutPage.clickContinue();
     console.log("Amazon checkout flow completed successfully.");
   } catch (error) {
