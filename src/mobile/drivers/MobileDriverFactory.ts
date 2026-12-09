@@ -1,5 +1,7 @@
-import { remote, RemoteOptions } from "webdriverio";
+import { remote } from "webdriverio";
 import { EnvironmentConfig } from "../../config/environment.config";
+
+type RemoteOptions = Parameters<typeof remote>[0];
 
 export class MobileDriverFactory {
     static async createDriver() {

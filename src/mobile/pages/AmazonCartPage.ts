@@ -48,6 +48,13 @@ export class AmazonCartPage {
     );
   }
 
+  async verifyProductVisible(productName: string): Promise<void> {
+    const product = await this.driver.$(
+      `android=new UiSelector().textContains(${JSON.stringify(productName)})`,
+    );
+    await product.waitForDisplayed({ timeout: 20000 });
+  }
+
   async clickProceedToBuy(): Promise<void> {
     const proceedButton = await this.driver.$(
       '//*[@resource-id="mobile-ptc-button-celWidget"]',

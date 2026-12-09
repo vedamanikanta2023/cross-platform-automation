@@ -5,11 +5,15 @@ export class AmazonHomePage extends BasePage {
   private searchBox: Locator;
   private searchButton: Locator;
   private readonly searchResults: Locator;
+  private products: Locator;
 
   constructor(page: Page) {
     super(page);
     this.searchBox = page.getByRole("searchbox", { name: /search/i });
     this.searchButton = page.getByRole("button", { name: /search/i });
+    this.products = page.locator(
+    'div[data-component-type="s-search-result"]'
+);
     this.searchResults = page.locator(
       '[data-component-type="s-search-result"]',
     );
@@ -27,30 +31,42 @@ export class AmazonHomePage extends BasePage {
     });
   }
 
-  async addFirstProductToCart(): Promise<void> {
-    // Get only the first search result
-    const firstProduct = this.searchResults.first();
+  
+async addFirstProductToCart(): Promise<void> {
 
-    // Wait for the first product to appear
-    await firstProduct.waitFor({
-      state: "visible",
-      timeout: 15000,
-    });
-    // Locate Add to Cart button inside the first result
-    const addToCartButton = firstProduct.getByRole("button", {
-      name: /add to cart/i,
+    await this.searchResults.first().waitFor({
+        state: "visible",
+        timeout: 15000,
     });
 
-    // Check whether Add to Cart is available
-    if (await addToCartButton.isVisible()) {
-      console.log("First product is available to add to cart.");
-      // Click Add to Cart directly
-      await addToCartButton.click();
-      console.log("First product added to cart.");
-    } else {
-      throw new Error(
-        "Add to Cart button is not available for the first product.",
-      );
-    }
-  }
+    // Select the 3rd product (index 2)
+    const selectedProduct = this.products.nth(2);
+
+    await selectedProduct.waitFor({
+        state: "visible",
+        timeout: 15000,
+    });
+
+    await selectedProduct.scrollIntoViewIfNeeded();
+
+    const addToCartButton = selectedProduct.getByRole("button", {
+        name: /add to cart/i,
+    });
+    console.log('123',selectedProduct,'selected')
+    await addToCartButton.click();
+    // const productTitle = selectedProduct.locator("h2[aria-label]").first();
+
+    // const productName = (await productTitle.getAttribute("aria-label"))?.trim();
+
+    // if (!productName) {
+    //     throw new Error("Product name could not be identified.");
+    // }
+
+    // await addToCartButton.click();
+
+    // console.log("Added 3rd product to cart:", productName);
+
+    // return productName;
+}
+
 }

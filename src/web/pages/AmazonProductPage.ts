@@ -21,9 +21,18 @@ export class AmazonProductPage {
         await this.addToCartButton.click();
     }
 
-    async verifyProductAddedToCart(): Promise<void> {
-        await expect(this.cartCount).not.toHaveText("0", {
+    async getCartCount(): Promise<number> {
+        await expect(this.cartCount).toBeVisible();
+        const count = Number((await this.cartCount.innerText()).trim());
+        if (!Number.isInteger(count)) {
+            throw new Error(`Unexpected Amazon cart count: ${count}`);
+        }
+        return count;
+    }
+
+    async verifyProductAddedToCart(previousCount = 0): Promise<void> {
+        await expect.poll(() => this.getCartCount(), {
             timeout: 15000
-        });
+        }).toBeGreaterThan(previousCount);
     }
 }

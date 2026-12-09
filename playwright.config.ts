@@ -24,9 +24,19 @@ export default defineConfig({
     },
   },
   projects: [
-    { name: "web", testMatch: "web/**/*.spec.ts" },
-    { name: "api", testMatch: "api/**/*.spec.ts" },
-    { name: "android", testMatch: "mobile-native/android/**/*.spec.ts" },
-    { name: "ios", testMatch: "mobile-native/ios/**/*.spec.ts" },
-  ],
+    {
+        name: "api",
+        testMatch: "**/api/save-first-object.spec.ts",
+    },
+    {
+        name: "web",
+        testMatch: "**/web/apazon-login-cart.spec.ts",
+        dependencies: ["api"],
+    },
+    {
+        name: "android",
+        testMatch: "**/mobile-native/android/amazon-checkout.spec.ts",
+        dependencies: ["web"],
+    },
+],
 });

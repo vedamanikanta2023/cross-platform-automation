@@ -8,6 +8,7 @@
     "test:api": "playwright test tests/api",
     "test:android": "cross-env MOBILE_PLATFORM=android playwright test tests/mobile-native/android",
     "test:ios": "cross-env MOBILE_PLATFORM=ios playwright test tests/mobile-native/ios",
+    "test:flow": "cross-env MOBILE_PLATFORM=android playwright test tests/end-to-end/amazon-api-web-android.spec.ts --project=end-to-end --workers=1",
     "test:regression": "playwright test",
     "test:list": "playwright test --list",
     "typecheck": "tsc --noEmit",

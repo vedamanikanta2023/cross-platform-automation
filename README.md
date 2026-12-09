@@ -50,6 +50,18 @@ npm run test:list
 npm run test:android
 ```
 
+## API → Web → Android Amazon flow
+1. Configure `AMAZON_MAIL` and `AMAZON_PSWRD` in `.env`, and make sure the web and Android app use the same Amazon India account.
+2. Connect an Android emulator/device with the Amazon app installed and signed in; configure the Android capabilities in `.env`.
+3. Start Appium in a separate terminal with `appium`.
+4. Run the sequential API, web-cart, and Android-checkout test:
+
+```bash
+npm run test:flow
+```
+
+The test saves the first API object to `test-data/first-api-object.json`, attaches flow screenshots to Allure, and advances checkout through **Continue** without placing an order.
+
 ## iOS local (Mac only)
 Install Xcode and command line tools, then run:
 ```bash
