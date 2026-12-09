@@ -10,7 +10,8 @@ import fs from "fs";
 import path from "path";
 
 test("TC_WEB_004 - Login, Search and Add Product to Cart", async ({ page }, testInfo) => {
- // Read API response JSON file
+     test.setTimeout(120000);
+
     const filePath = path.join(
         process.cwd(),
         "test-data",

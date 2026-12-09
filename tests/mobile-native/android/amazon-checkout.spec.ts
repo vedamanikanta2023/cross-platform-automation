@@ -13,6 +13,7 @@ test("TC_ANDROID_001 - Amazon Cart to Checkout", async ({}, testInfo) => {
     const cartPage = new AmazonCartPage(mobileDriver);
     const checkoutPage = new AmazonCheckoutPage(mobileDriver);
     await cartPage.openCart();
+    await mobileDriver.pause(10000);
     await cartPage.clickProceedToBuy();
     const deliveryDisplayed = await checkoutPage.verifyDeliveringTo();
     expect(deliveryDisplayed).toBe(true);

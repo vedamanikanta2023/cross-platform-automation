@@ -1,8 +1,8 @@
 {
-    "id": "1",
-    "name": "Google Pixel 6 Pro",
+    "id": "3",
+    "name": "Apple iPhone 12 Pro Max",
     "data": {
         "color": "Cloudy White",
-        "capacity": "128 GB"
+        "capacity GB": 512
     }
 }

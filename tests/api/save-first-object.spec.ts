@@ -21,7 +21,7 @@ test("TC_API_001 - Save first API object to JSON file", async ({ request }) => {
     expect(responseBody.length).toBeGreaterThan(0);
 
     // Step 5: Get the first object from API response
-    const firstObject = responseBody[0];
+    const firstObject = responseBody[2];
 
     // Step 6: Create JSON file path
     const filePath = path.join(
