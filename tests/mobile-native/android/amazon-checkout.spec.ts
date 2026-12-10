@@ -11,19 +11,17 @@ test("TC_ANDROID_001 - Amazon Cart to Checkout", async ({}, testInfo) => {
   try {
     const driver = await test.step("Launch the Amazon Android app", async () => {
       const androidDriver = await MobileDriverFactory.createDriver();
-      const screenshotPath = await androidDriver.takeScreenshot();
-      await testInfo.attach("amazon-android-app-launched", {
-        path: screenshotPath,
-        contentType: "image/png",
-      });
+      const screenshotBase64 = await androidDriver.takeScreenshot();
+await testInfo.attach("amazon-android-app-launched", {
+    body: Buffer.from(screenshotBase64, "base64"),
+    contentType: "image/png",
+});
       console.log("Amazon Android application launched.");
       return androidDriver;
     });
     mobileDriver = driver;
-
     const cartPage = new AmazonCartPage(driver);
     const checkoutPage = new AmazonCheckoutPage(driver);
-
     await test.step("Open the cart and proceed to buy", async () => {
       await cartPage.openCart();
       await driver.pause(10000);
