@@ -4,42 +4,36 @@ import fs from "fs";
 import path from "path";
 
 test("TC_API_001 - Save first API object to JSON file", async ({ request }) => {
+    let firstObject: unknown;
 
-    // Step 1: Send GET request
-    const response = await request.get(
-        "https://api.restful-api.dev/objects"
-    );
+    await test.step("Fetch the objects from the API", async () => {
+        const response = await request.get(
+            "https://api.restful-api.dev/objects"
+        );
 
-    // Step 2: Verify API response
-    expect(response.status()).toBe(200);
+        expect(response.status()).toBe(200);
 
-    // Step 3: Read response body
-    const responseBody = await response.json();
+        const responseBody = await response.json();
+        expect(Array.isArray(responseBody)).toBe(true);
+        expect(responseBody.length).toBeGreaterThan(0);
 
-    // Step 4: Verify response contains data
-    expect(Array.isArray(responseBody)).toBe(true);
-    expect(responseBody.length).toBeGreaterThan(0);
+        firstObject = responseBody[2];
+    });
 
-    // Step 5: Get the first object from API response
-    const firstObject = responseBody[2];
+    await test.step("Save the selected API object to test data", async () => {
+        const filePath = path.join(
+            process.cwd(),
+            "test-data",
+            "first-api-object.json"
+        );
 
-    // Step 6: Create JSON file path
-    const filePath = path.join(
-        process.cwd(),
-        "test-data",
-        "first-api-object.json"
-    );
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(
+            filePath,
+            JSON.stringify(firstObject, null, 4),
+            "utf-8"
+        );
 
-    // Step 7: Create folder if it does not exist
-    fs.mkdirSync(path.dirname(filePath), { recursive: true });
-
-    // Step 8: Save first object into JSON file
-    fs.writeFileSync(
-        filePath,
-        JSON.stringify(firstObject, null, 4),
-        "utf-8"
-    );
-
-    console.log("First API object saved successfully:", filePath);
-
+        console.log("First API object saved successfully:", filePath);
+    });
 });

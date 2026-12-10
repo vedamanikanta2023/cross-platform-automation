@@ -10,57 +10,68 @@ import fs from "fs";
 import path from "path";
 
 test("TC_WEB_004 - Login, Search and Add Product to Cart", async ({ page }, testInfo) => {
-     test.setTimeout(120000);
+  test.setTimeout(120000);
 
+  let searchTerm = 'laptop';
+
+  await test.step("Read the API object and prepare the Amazon search", async () => {
     const filePath = path.join(
-        process.cwd(),
-        "test-data",
-        "first-api-object.json"
+      process.cwd(),
+      "test-data",
+      "first-api-object.json"
     );
 
     if (!fs.existsSync(filePath)) {
-        console.log("API JSON file not found. Please execute API test first.");
+      console.log("API JSON file not found. Please execute API test first.");
     }
 
     const apiData = JSON.parse(
-        fs.readFileSync(filePath, "utf-8")
+      fs.readFileSync(filePath, "utf-8")
     );
 
     // Get search term from API response
-    const searchTerm = apiData.name || 'laptop';
-  // Get credentials
-  const email = process.env.AMAZON_MAIL;
-  const password = process.env.AMAZON_PSWRD;
+    searchTerm = apiData.name || 'laptop';
+  });
 
-  if (!email || !password) {
-    throw new Error("Missing Amazon credentials in .env");
-  }
+  await test.step("Sign in to Amazon India", async () => {
+    const email = process.env.AMAZON_MAIL;
+    const password = process.env.AMAZON_PSWRD;
+    if (!email || !password) {
+      throw new Error("Missing Amazon credentials in .env");
+    }
 
-  await page.goto("https://www.amazon.in/");
-  const loginPage = new AmazonLoginPage(page);
-      const continueShoppingButton = page.getByRole("button", {
-        name: "Continue shopping",
+    await page.goto("https://www.amazon.in/");
+    const loginPage = new AmazonLoginPage(page);
+    const continueShoppingButton = page.getByRole("button", {
+      name: "Continue shopping",
+    });
+    try {
+      await continueShoppingButton.waitFor({
+      state: "visible",
+      timeout: 20000,
       });
-      try {
-        await continueShoppingButton.waitFor({
-          state: "visible",
-          timeout: 20000,
-        });
-        await continueShoppingButton.click();
-        console.log("Continue shopping button clicked.");
-      } catch {
-        console.log(
-          "Continue shopping button not found. Skipping and continuing to the next step.",
-        );
-      }
-  await loginPage.navigateToLoginPage();
-  await loginPage.login(email, password);
-  const homePage = new AmazonHomePage(page);
-  await ScreenshotUtil.takeScreenshot(page, "amazon-login-completed", testInfo);
-  await homePage.searchProduct(searchTerm);
-  await homePage.addFirstProductToCart();
-  await ScreenshotUtil.takeScreenshot(page, "amazon-product-added-to-cart", testInfo);
-  const productPage = new AmazonProductPage(page);
-  await productPage.verifyProductAddedToCart();
-  console.log("WEB: Product added to cart successfully.");
+      await continueShoppingButton.click();
+      console.log("Continue shopping button clicked.");
+    } catch {
+      console.log(
+      "Continue shopping button not found. Skipping and continuing to the next step.",
+      );
+    }
+    await loginPage.navigateToLoginPage();
+    await loginPage.login(email, password);
+    await ScreenshotUtil.takeScreenshot(page, "amazon-login-completed", testInfo);
+  });
+
+  await test.step("Search for the API product and add it to the cart", async () => {
+    const homePage = new AmazonHomePage(page);
+    await homePage.searchProduct(searchTerm);
+    await homePage.addFirstProductToCart();
+    await ScreenshotUtil.takeScreenshot(page, "amazon-product-added-to-cart", testInfo);
+  });
+
+  await test.step("Verify the product was added to the cart", async () => {
+    const productPage = new AmazonProductPage(page);
+    await productPage.verifyProductAddedToCart();
+    console.log("WEB: Product added to cart successfully.");
+  });
 });

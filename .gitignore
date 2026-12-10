@@ -1,5 +1,5 @@
 node_modules/
-screenshots/
+/screenshots/
 .env
 playwright-report/
 test-results/
