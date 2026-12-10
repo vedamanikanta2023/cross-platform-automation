@@ -76,6 +76,8 @@ npm run test:ios
 Set `MOBILE_EXECUTION=lambdatest`, add `LT_USERNAME` and `LT_ACCESS_KEY`, configure the supported device name/version and uploaded app ID. Verify exact capabilities and endpoint details against your LambdaTest account documentation before running.
 
 ## Allure
+Use `ScreenshotUtil.takeScreenshot(source, name, testInfo)` to capture Playwright web pages or WebdriverIO mobile sessions. The utility saves the PNG in `screenshots/` and attaches it to the current Allure test result.
+
 Web and Android flow screenshots are attached to their corresponding Allure test results and saved in `screenshots/`.
 
 ```bash

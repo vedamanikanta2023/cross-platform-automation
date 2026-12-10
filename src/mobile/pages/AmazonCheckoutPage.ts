@@ -1,6 +1,4 @@
 import { Browser } from "webdriverio";
-import * as fs from "fs";
-import * as path from "path";
 
 export class AmazonCheckoutPage {
   private driver: Browser;
@@ -19,26 +17,6 @@ export class AmazonCheckoutPage {
     });
     console.log("Delivering to section verified.");
     return await deliveringText.isDisplayed();
-  }
-
-  // Take screenshot
-  async takeScreenshot(
-    screenshotName = "amazon-delivery-address.png",
-  ): Promise<string> {
-    const screenshotDirectory = path.resolve(process.cwd(), "screenshots");
-
-    if (!fs.existsSync(screenshotDirectory)) {
-      fs.mkdirSync(screenshotDirectory, {
-        recursive: true,
-      });
-    }
-    const screenshotPath = path.join(
-      screenshotDirectory,
-      screenshotName,
-    );
-    await this.driver.saveScreenshot(screenshotPath);
-    console.log("Screenshot saved:", screenshotPath);
-    return screenshotPath;
   }
 
   // Click Continue

@@ -141,13 +141,11 @@ test("API → Amazon web → Amazon Android checkout flow", async ({
 
       const checkoutPage = new AmazonCheckoutPage(mobileDriver);
       expect(await checkoutPage.verifyDeliveringTo()).toBe(true);
-      const screenshotPath = await checkoutPage.takeScreenshot(
-        "flow-amazon-delivery-address.png",
+      await ScreenshotUtil.takeScreenshot(
+        mobileDriver,
+        "flow-amazon-delivery-address",
+        testInfo,
       );
-      await testInfo.attach("flow-amazon-delivery-address", {
-        path: screenshotPath,
-        contentType: "image/png",
-      });
       await checkoutPage.clickContinue();
     });
   } finally {
