@@ -30,7 +30,7 @@ export default defineConfig({
     },
     {
         name: "web",
-        testMatch: "**/web/apazon-login-cart.spec.ts",
+        testMatch: "**/web/amazon-login-cart.spec.ts",
         dependencies: ["api"],
     },
     {
